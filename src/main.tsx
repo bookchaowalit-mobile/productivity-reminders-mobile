@@ -7,6 +7,7 @@ import '@ionic/react/css/structure.css';
 import '@ionic/react/css/typography.css';
 import '@ionic/react/css/padding.css';
 import '@ionic/react/css/text-alignment.css';
+import './a11y.css';
 import App from './App';
 
 // Required by Ionic React 6+ before any component renders.

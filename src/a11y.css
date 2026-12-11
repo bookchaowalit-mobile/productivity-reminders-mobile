@@ -1,0 +1,32 @@
+/* Design floor (ADR-0007): skip link, visible keyboard focus, touch targets. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10000;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f4fb8;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* !important: Ionic's scoped component styles remove the outline from focused inputs and buttons.
+   Ionic web components keep their focus ring inside a shadow root, so the host gets the ring on :focus. */
+:focus-visible,
+ion-button:focus,
+ion-select:focus,
+ion-checkbox:focus,
+ion-tab-button:focus {
+  outline: 2px solid #1f4fb8 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(31, 79, 184, 0.35) !important;
+}
+
+ion-input input {
+  min-height: 44px;
+}

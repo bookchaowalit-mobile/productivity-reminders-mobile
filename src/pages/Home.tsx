@@ -55,6 +55,9 @@ const Home: React.FC = () => {
   const [title, setTitle] = useState('');
   const [due, setDue] = useState(() => toLocalInput(Date.now() + 3_600_000));
   const [repeat, setRepeat] = useState<Repeat>('none');
+  // Date and time are two fields: one datetime-local input traps Tab inside its segments.
+  const dueDate = due.slice(0, 10);
+  const dueTime = due.slice(11, 16);
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
 
@@ -112,11 +115,20 @@ const Home: React.FC = () => {
           </IonItem>
           <IonItem>
             <IonInput
-              label="When"
+              label="Date"
               labelPlacement="stacked"
-              onIonInput={(e) => setDue(String(e.detail.value ?? ''))}
-              type="datetime-local"
-              value={due}
+              onIonInput={(e) => setDue(`${String(e.detail.value ?? '')}T${dueTime}`)}
+              type="date"
+              value={dueDate}
+            />
+          </IonItem>
+          <IonItem>
+            <IonInput
+              label="Time"
+              labelPlacement="stacked"
+              onIonInput={(e) => setDue(`${dueDate}T${String(e.detail.value ?? '')}`)}
+              type="time"
+              value={dueTime}
             />
           </IonItem>
           <IonItem>
