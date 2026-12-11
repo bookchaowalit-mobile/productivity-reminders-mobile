@@ -10,8 +10,9 @@ import Profile from './pages/Profile';
 const App: React.FC = () => (
   <IonApp>
     <IonReactRouter>
+      <a className="skip-link" href="#main">Skip to content</a>
       <IonTabs>
-        <IonRouterOutlet>
+        <IonRouterOutlet id="main">
           <Route exact path="/home" component={Home} />
           <Route exact path="/explore" component={Explore} />
           <Route exact path="/profile" component={Profile} />
@@ -19,13 +20,13 @@ const App: React.FC = () => (
         </IonRouterOutlet>
         <IonTabBar slot="bottom">
           <IonTabButton tab="home" href="/home">
-            <IonIcon icon={home} /><IonLabel>Home</IonLabel>
+            <IonIcon aria-hidden="true" icon={home} /><IonLabel>Home</IonLabel>
           </IonTabButton>
           <IonTabButton tab="explore" href="/explore">
-            <IonIcon icon={compass} /><IonLabel>Explore</IonLabel>
+            <IonIcon aria-hidden="true" icon={compass} /><IonLabel>Explore</IonLabel>
           </IonTabButton>
           <IonTabButton tab="profile" href="/profile">
-            <IonIcon icon={person} /><IonLabel>Profile</IonLabel>
+            <IonIcon aria-hidden="true" icon={person} /><IonLabel>Profile</IonLabel>
           </IonTabButton>
         </IonTabBar>
       </IonTabs>
