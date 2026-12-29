@@ -18,8 +18,8 @@ import {
   IonText,
   IonTitle,
   IonToolbar,
-} from '@ionic/react';
-import React, { useEffect, useMemo, useState } from 'react';
+} from "@ionic/react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   type Reminder,
   type ReminderGroups,
@@ -31,9 +31,9 @@ import {
   parseReminders,
   toLocalInput,
   validateReminder,
-} from '../lib/reminders';
+} from "../lib/reminders";
 
-const STORAGE_KEY = 'reminders:v1';
+const STORAGE_KEY = "reminders:v1";
 
 function load(): Reminder[] {
   try {
@@ -44,17 +44,17 @@ function load(): Reminder[] {
 }
 
 const SECTIONS: [keyof ReminderGroups, string][] = [
-  ['overdue', 'Overdue'],
-  ['today', 'Today'],
-  ['upcoming', 'Upcoming'],
-  ['done', 'Done'],
+  ["overdue", "Overdue"],
+  ["today", "Today"],
+  ["upcoming", "Upcoming"],
+  ["done", "Done"],
 ];
 
 const Home: React.FC = () => {
   const [reminders, setReminders] = useState<Reminder[]>(load);
-  const [title, setTitle] = useState('');
+  const [title, setTitle] = useState("");
   const [due, setDue] = useState(() => toLocalInput(Date.now() + 3_600_000));
-  const [repeat, setRepeat] = useState<Repeat>('none');
+  const [repeat, setRepeat] = useState<Repeat>("none");
   // Date and time are two fields: one datetime-local input traps Tab inside its segments.
   const dueDate = due.slice(0, 10);
   const dueTime = due.slice(11, 16);
@@ -85,12 +85,14 @@ const Home: React.FC = () => {
       ...list,
       { id: `${Date.now()}-${list.length}`, title: title.trim(), due: dueTs, repeat, done: false },
     ]);
-    setTitle('');
+    setTitle("");
   };
 
   const toggle = (r: Reminder) =>
     setReminders((list) =>
-      list.map((x) => (x.id !== r.id ? x : r.done ? { ...x, done: false } : complete(x, Date.now()))),
+      list.map((x) =>
+        x.id !== r.id ? x : r.done ? { ...x, done: false } : complete(x, Date.now()),
+      ),
     );
   const remove = (id: string) => setReminders((list) => list.filter((x) => x.id !== id));
 
@@ -108,7 +110,7 @@ const Home: React.FC = () => {
               label="Remind me to"
               labelPlacement="stacked"
               maxlength={120}
-              onIonInput={(e) => setTitle(String(e.detail.value ?? ''))}
+              onIonInput={(e) => setTitle(String(e.detail.value ?? ""))}
               placeholder="Pay the electricity bill"
               value={title}
             />
@@ -117,7 +119,7 @@ const Home: React.FC = () => {
             <IonInput
               label="Date"
               labelPlacement="stacked"
-              onIonInput={(e) => setDue(`${String(e.detail.value ?? '')}T${dueTime}`)}
+              onIonInput={(e) => setDue(`${String(e.detail.value ?? "")}T${dueTime}`)}
               type="date"
               value={dueDate}
             />
@@ -126,7 +128,7 @@ const Home: React.FC = () => {
             <IonInput
               label="Time"
               labelPlacement="stacked"
-              onIonInput={(e) => setDue(`${dueDate}T${String(e.detail.value ?? '')}`)}
+              onIonInput={(e) => setDue(`${dueDate}T${String(e.detail.value ?? "")}`)}
               type="time"
               value={dueTime}
             />
@@ -158,7 +160,7 @@ const Home: React.FC = () => {
         <IonList>
           {SECTIONS.filter(([key]) => groups[key].length > 0).map(([key, label]) => (
             <React.Fragment key={key}>
-              <IonItemDivider color={key === 'overdue' ? 'danger' : undefined}>
+              <IonItemDivider color={key === "overdue" ? "danger" : undefined}>
                 <IonLabel>
                   {label} ({groups[key].length})
                 </IonLabel>
@@ -173,13 +175,24 @@ const Home: React.FC = () => {
                       slot="start"
                     />
                     <IonLabel className="ion-text-wrap">
-                      <h3 style={r.done ? { textDecoration: 'line-through', opacity: 0.6 } : undefined}>{r.title}</h3>
+                      <h3
+                        style={
+                          r.done ? { textDecoration: "line-through", opacity: 0.6 } : undefined
+                        }
+                      >
+                        {r.title}
+                      </h3>
                       <p>
                         {formatDue(r.due, now)}
-                        {r.repeat !== 'none' && ` · repeats ${r.repeat}`}
+                        {r.repeat !== "none" && ` · repeats ${r.repeat}`}
                       </p>
                     </IonLabel>
-                    <IonButton aria-label={`Delete ${r.title}`} fill="clear" onClick={() => remove(r.id)} slot="end">
+                    <IonButton
+                      aria-label={`Delete ${r.title}`}
+                      fill="clear"
+                      onClick={() => remove(r.id)}
+                      slot="end"
+                    >
                       Delete
                     </IonButton>
                   </IonItem>

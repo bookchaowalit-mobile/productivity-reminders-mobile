@@ -8,7 +8,10 @@
     "preview": "vite preview",
     "typecheck": "tsc",
     "lint": "eslint src",
-    "test": "vitest run"
+    "test": "vitest run",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,mts,cts}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mjs,cjs,mts,cts}\"",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
     "@ionic/react": "^8.3.0",
@@ -29,6 +32,7 @@
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "jsdom": "^31.3.0",
+    "prettier": "3.10.3",
     "typescript": "^5.5.0",
     "typescript-eslint": "^8.71.0",
     "vite": "^6.4.5",

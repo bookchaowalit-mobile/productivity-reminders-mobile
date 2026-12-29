@@ -3,7 +3,7 @@
  * Dates are epoch milliseconds; day boundaries use the device's local time.
  */
 
-export type Repeat = 'none' | 'daily' | 'weekly' | 'monthly';
+export type Repeat = "none" | "daily" | "weekly" | "monthly";
 
 export interface Reminder {
   id: string;
@@ -26,7 +26,7 @@ export interface ReminderGroups {
   done: Reminder[];
 }
 
-export const REPEATS: readonly Repeat[] = ['none', 'daily', 'weekly', 'monthly'];
+export const REPEATS: readonly Repeat[] = ["none", "daily", "weekly", "monthly"];
 
 export function startOfDay(ts: number): number {
   const d = new Date(ts);
@@ -38,15 +38,15 @@ export function startOfDay(ts: number): number {
 export function nextOccurrence(due: number, repeat: Repeat, dayOfMonth?: number): number {
   const d = new Date(due);
   switch (repeat) {
-    case 'none':
+    case "none":
       return due;
-    case 'daily':
+    case "daily":
       d.setDate(d.getDate() + 1);
       return d.getTime();
-    case 'weekly':
+    case "weekly":
       d.setDate(d.getDate() + 7);
       return d.getTime();
-    case 'monthly': {
+    case "monthly": {
       const day = dayOfMonth ?? d.getDate();
       d.setDate(1);
       d.setMonth(d.getMonth() + 1);
@@ -62,11 +62,11 @@ export function nextOccurrence(due: number, repeat: Repeat, dayOfMonth?: number)
  * after `now` instead of marking it done.
  */
 export function complete(reminder: Reminder, now: number): Reminder {
-  if (reminder.repeat === 'none') return { ...reminder, done: true };
-  if (reminder.repeat === 'monthly') {
+  if (reminder.repeat === "none") return { ...reminder, done: true };
+  if (reminder.repeat === "monthly") {
     const anchor = reminder.dayOfMonth ?? new Date(reminder.due).getDate();
-    let due = nextOccurrence(reminder.due, 'monthly', anchor);
-    while (due <= now) due = nextOccurrence(due, 'monthly', anchor);
+    let due = nextOccurrence(reminder.due, "monthly", anchor);
+    while (due <= now) due = nextOccurrence(due, "monthly", anchor);
     return { ...reminder, due, done: false, dayOfMonth: anchor };
   }
   let due = nextOccurrence(reminder.due, reminder.repeat);
@@ -87,9 +87,9 @@ export function groupReminders(reminders: Reminder[], now: number): ReminderGrou
   return groups;
 }
 
-const pad = (n: number) => String(n).padStart(2, '0');
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const pad = (n: number) => String(n).padStart(2, "0");
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** "Today 09:30", "Tomorrow 18:00", "Yesterday 08:00" or "Mon 3 Jun 09:30". */
 export function formatDue(due: number, now: number): string {
@@ -112,11 +112,11 @@ export function toLocalInput(ts: number): string {
 const INVISIBLE = /[\u200B-\u200D\u2060\uFEFF]/g;
 
 export function validateReminder(title: string, due: number): string | null {
-  const clean = title.replace(INVISIBLE, '').trim();
-  if (!clean) return 'Title is required.';
+  const clean = title.replace(INVISIBLE, "").trim();
+  if (!clean) return "Title is required.";
   // Count code points, not UTF-16 units, so an emoji is one character.
-  if ([...title.trim()].length > 120) return 'Title must be at most 120 characters.';
-  if (!Number.isFinite(due)) return 'Pick a valid date and time.';
+  if ([...title.trim()].length > 120) return "Title must be at most 120 characters.";
+  if (!Number.isFinite(due)) return "Pick a valid date and time.";
   return null;
 }
 
@@ -128,12 +128,12 @@ export function parseReminders(json: string | null): Reminder[] {
     if (!Array.isArray(data)) return [];
     return data.filter(
       (r): r is Reminder =>
-        typeof r === 'object' &&
+        typeof r === "object" &&
         r !== null &&
-        typeof r.id === 'string' &&
-        typeof r.title === 'string' &&
-        typeof r.due === 'number' &&
-        typeof r.done === 'boolean' &&
+        typeof r.id === "string" &&
+        typeof r.title === "string" &&
+        typeof r.due === "number" &&
+        typeof r.done === "boolean" &&
         REPEATS.includes(r.repeat) &&
         (r.dayOfMonth === undefined ||
           (Number.isInteger(r.dayOfMonth) && r.dayOfMonth >= 1 && r.dayOfMonth <= 31)),
